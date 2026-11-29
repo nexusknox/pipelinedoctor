@@ -24,7 +24,25 @@ with a confidence level. When no rule matches, it says it cannot tell.
 | PD000 | No rule matched: the step's error lines are shown instead | none |
 
 Evidence lines are quoted with their line numbers, and token-like strings are redacted
-before they are shown. The workflow linter and the command-line interface are next.
+before they are shown.
+
+- **Workflow linter**: checks `.github/workflows/*.yml` for settings that cause
+  failures or risk, and reports each one with its line number and a fix.
+
+| Rule | Finds | Severity |
+|:--|:--|:--|
+| WF001 | Unquoted `python-version` number; `3.10` is read as `3.1` | error for trailing zeros, else warning |
+| WF002 | Action not pinned to a commit SHA (branch or no version: error; tag: warning) | error / warning |
+| WF003 | Job without `timeout-minutes` (default is 6 hours) | warning |
+| WF004 | No `permissions` at workflow or job level | warning |
+| WF005 | `continue-on-error: true` on a test step (error) or a whole job (warning) | error / warning |
+| WF006 | `pull_request_target` workflow that checks out the pull request's code | error |
+| WF000 | File is not valid YAML, or too large to be a workflow | error |
+
+The linter reads the YAML node tree, not converted values. Plain YAML loading turns
+the `on:` key into `True` and `3.10` into `3.1`, which would hide WF001 and WF006.
+
+The command-line interface is next.
 
 ## Development
 
