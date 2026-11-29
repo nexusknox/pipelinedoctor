@@ -5,11 +5,11 @@ the repository holds the files that mattered at that run's commit, copied from t
 repository (the commits are named in each test).
 """
 
-import subprocess
 from pathlib import Path
 
 import pytest
 
+from conftest import MakeRepo
 from pipelinedoctor.diagnosis import Finding, diagnose
 from pipelinedoctor.log import ParsedLog, decode, parse_log, read_log
 from pipelinedoctor.repo import RepoError, commit_from_log, correlate, repo_path
@@ -22,33 +22,6 @@ NO_LOG = parse_log("")
 # labellint at 5fd731a, the commit its failing run checked out.
 LABELLINT_REQUIREMENTS = "streamlit>=1.50\ngoogle-genai>=2.0\npython-dotenv>=1.0\npandas>=2.0\n"
 LABELLINT_CLIENT = "\n" * 10 + "import httpx  # Installed with google-genai\n"
-
-
-def git(repo: Path, *args: str) -> str:
-    return subprocess.run(  # noqa: S603 - fixed git argv, no shell
-        ["git", "-C", str(repo), *args],  # noqa: S607
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-
-
-def make_repo(tmp_path: Path, files: dict[str, str], executable: tuple[str, ...] = ()) -> str:
-    """Commit the files to a new repository at tmp_path/repo; return the commit SHA."""
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    git(repo, "init", "-q", "-b", "main")
-    git(repo, "config", "user.name", "Test")
-    git(repo, "config", "user.email", "test@example.com")
-    git(repo, "config", "commit.gpgsign", "false")
-    for name, content in files.items():
-        (repo / name).parent.mkdir(parents=True, exist_ok=True)
-        (repo / name).write_text(content)
-    git(repo, "add", "-A")
-    for name in executable:
-        git(repo, "update-index", "--chmod=+x", name)
-    git(repo, "commit", "-q", "-m", "state at the failing commit")
-    return git(repo, "rev-parse", "HEAD")
 
 
 def finding(rule: str, subject: str, confidence: str = "high") -> Finding:
@@ -106,7 +79,9 @@ def test_no_commit_in_log() -> None:
 # ------------------------------------------------------------------ PD002 exit 126
 
 
-def test_script_stored_without_executable_bit_is_confirmed(tmp_path: Path) -> None:
+def test_script_stored_without_executable_bit_is_confirmed(
+    tmp_path: Path, make_repo: MakeRepo
+) -> None:
     # swe-taskforge at 6a02232 stored the script as 100644.
     sha = make_repo(tmp_path, {"scripts/build_runtime_image.sh": "#!/bin/sh\n"})
     [diagnosed] = diagnose(SWE_TASKFORGE)
@@ -118,7 +93,9 @@ def test_script_stored_without_executable_bit_is_confirmed(tmp_path: Path) -> No
     ]
 
 
-def test_script_that_is_executable_in_git_contradicts_the_diagnosis(tmp_path: Path) -> None:
+def test_script_that_is_executable_in_git_contradicts_the_diagnosis(
+    tmp_path: Path, make_repo: MakeRepo
+) -> None:
     sha = make_repo(tmp_path, {"build.sh": "#!/bin/sh\n"}, executable=("build.sh",))
     result = check(tmp_path, finding("PD002", "build.sh"), sha)
     assert result.confidence == "low"
@@ -126,7 +103,7 @@ def test_script_that_is_executable_in_git_contradicts_the_diagnosis(tmp_path: Pa
     assert "bash build.sh" in result.fix
 
 
-def test_script_created_during_the_run(tmp_path: Path) -> None:
+def test_script_created_during_the_run(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(tmp_path, {"README.md": "x\n"})
     result = check(tmp_path, finding("PD002", "dist/run.sh"), sha)
     assert result.confidence == "medium"
@@ -149,7 +126,9 @@ def test_repo_path(logged: str, expected: str | None) -> None:
     assert repo_path(logged) == expected
 
 
-def test_paths_outside_the_repository_are_not_looked_up(tmp_path: Path) -> None:
+def test_paths_outside_the_repository_are_not_looked_up(
+    tmp_path: Path, make_repo: MakeRepo
+) -> None:
     sha = make_repo(tmp_path, {"a.sh": "x\n"})
     result = check(tmp_path, finding("PD002", "../../etc/passwd"), sha)
     assert result.confidence == "high"  # unchanged
@@ -158,7 +137,7 @@ def test_paths_outside_the_repository_are_not_looked_up(tmp_path: Path) -> None:
     ]
 
 
-def test_path_from_the_log_is_not_a_git_pattern(tmp_path: Path) -> None:
+def test_path_from_the_log_is_not_a_git_pattern(tmp_path: Path, make_repo: MakeRepo) -> None:
     # ":(glob)*.sh" would match a.sh if git read it as a pathspec.
     sha = make_repo(tmp_path, {"a.sh": "x\n"})
     result = check(tmp_path, finding("PD002", ":(glob)*.sh"), sha)
@@ -169,7 +148,7 @@ def test_path_from_the_log_is_not_a_git_pattern(tmp_path: Path) -> None:
 # ------------------------------------------------------------------ PD001 missing module
 
 
-def test_undeclared_import_is_the_root_cause(tmp_path: Path) -> None:
+def test_undeclared_import_is_the_root_cause(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(
         tmp_path,
         {"requirements.txt": LABELLINT_REQUIREMENTS, "gemini_client.py": LABELLINT_CLIENT},
@@ -190,7 +169,7 @@ def test_undeclared_import_is_the_root_cause(tmp_path: Path) -> None:
     assert result.evidence == diagnosed.evidence  # the log evidence is kept
 
 
-def test_bounded_requirements_are_not_suspects(tmp_path: Path) -> None:
+def test_bounded_requirements_are_not_suspects(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(
         tmp_path,
         {
@@ -202,7 +181,7 @@ def test_bounded_requirements_are_not_suspects(tmp_path: Path) -> None:
     assert [e.text for e in result.repo_evidence] == ["import httpx", "d>=2"]
 
 
-def test_credentials_in_requirements_are_not_reported(tmp_path: Path) -> None:
+def test_credentials_in_requirements_are_not_reported(tmp_path: Path, make_repo: MakeRepo) -> None:
     private_dependency = "git+https://deploy:hunter2secret@git.example.com/org/sdk.git"
     sha = make_repo(
         tmp_path,
@@ -220,7 +199,7 @@ def test_credentials_in_requirements_are_not_reported(tmp_path: Path) -> None:
     )
 
 
-def test_declared_module_that_was_not_installed(tmp_path: Path) -> None:
+def test_declared_module_that_was_not_installed(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(
         tmp_path,
         {
@@ -234,7 +213,9 @@ def test_declared_module_that_was_not_installed(tmp_path: Path) -> None:
     assert result.cause.startswith("requirements-dev.txt declares 'httpx>=0.27'")
 
 
-def test_import_name_that_differs_from_the_package_name(tmp_path: Path) -> None:
+def test_import_name_that_differs_from_the_package_name(
+    tmp_path: Path, make_repo: MakeRepo
+) -> None:
     pyproject = '[project]\nname = "x"\ndependencies = [\n  "PyYAML>=6",\n]\n'
     sha = make_repo(tmp_path, {"pyproject.toml": pyproject, "x.py": "import yaml\n"})
     result = check(tmp_path, finding("PD001", "yaml"), sha)
@@ -246,14 +227,14 @@ def test_import_name_that_differs_from_the_package_name(tmp_path: Path) -> None:
     }
 
 
-def test_similar_module_names_are_not_imports(tmp_path: Path) -> None:
+def test_similar_module_names_are_not_imports(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(tmp_path, {"a.py": "import httpx2\nfrom httpx_ws import x\n"})
     result = check(tmp_path, finding("PD001", "httpx"), sha)
     assert result.repo_evidence == []
     assert "no .py file starts a line by importing httpx" in result.notes[0]
 
 
-def test_installed_but_not_importable_is_left_alone(tmp_path: Path) -> None:
+def test_installed_but_not_importable_is_left_alone(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(tmp_path, {"app.py": "import httpx\n"})
     original = finding("PD001", "httpx", confidence="medium")
     result = check(tmp_path, original, sha)
@@ -263,7 +244,9 @@ def test_installed_but_not_importable_is_left_alone(tmp_path: Path) -> None:
 # ------------------------------------------------------------------ which commit, which repo
 
 
-def test_missing_commit_leaves_the_finding_and_says_how_to_fetch_it(tmp_path: Path) -> None:
+def test_missing_commit_leaves_the_finding_and_says_how_to_fetch_it(
+    tmp_path: Path, make_repo: MakeRepo
+) -> None:
     make_repo(tmp_path, {"a.sh": "x\n"})
     [diagnosed] = diagnose(SWE_TASKFORGE)
     [result] = correlate([diagnosed], SWE_TASKFORGE, tmp_path / "repo")
@@ -274,14 +257,14 @@ def test_missing_commit_leaves_the_finding_and_says_how_to_fetch_it(tmp_path: Pa
     ]
 
 
-def test_without_a_commit_head_is_used_and_said(tmp_path: Path) -> None:
+def test_without_a_commit_head_is_used_and_said(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(tmp_path, {"run.sh": "x\n"})
     [result] = correlate([finding("PD002", "run.sh")], NO_LOG, tmp_path / "repo")
     assert result.repo_commit == sha
     assert "checked at HEAD" in result.notes[0]
 
 
-def test_a_subdirectory_of_the_repository_works(tmp_path: Path) -> None:
+def test_a_subdirectory_of_the_repository_works(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(tmp_path, {"scripts/run.sh": "x\n", "docs/index.md": "x\n"})
     [result] = correlate(
         [finding("PD002", "scripts/run.sh")], NO_LOG, tmp_path / "repo" / "docs", commit=sha
@@ -289,7 +272,7 @@ def test_a_subdirectory_of_the_repository_works(tmp_path: Path) -> None:
     assert result.repo_evidence[0].text == f"mode 100644 at {sha[:7]}"
 
 
-def test_other_findings_are_returned_unchanged(tmp_path: Path) -> None:
+def test_other_findings_are_returned_unchanged(tmp_path: Path, make_repo: MakeRepo) -> None:
     sha = make_repo(tmp_path, {"a": "x\n"})
     other = finding("PD003", "make")
     assert correlate([other], NO_LOG, tmp_path / "repo", commit=sha) == [other]
@@ -300,7 +283,7 @@ def test_not_a_repository(tmp_path: Path) -> None:
         correlate([], NO_LOG, tmp_path)
 
 
-def test_a_commit_that_looks_like_an_option_is_refused(tmp_path: Path) -> None:
+def test_a_commit_that_looks_like_an_option_is_refused(tmp_path: Path, make_repo: MakeRepo) -> None:
     make_repo(tmp_path, {"a": "x\n"})
     with pytest.raises(ValueError, match="not a commit"):
         correlate([], NO_LOG, tmp_path / "repo", commit="--output=stolen.txt")
