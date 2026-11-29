@@ -46,6 +46,12 @@ class Evidence(BaseModel):
         return cls(line=line.number, text=redact(line.text))
 
 
+class RepoEvidence(BaseModel):
+    path: str = Field(description="File in the repository, relative to its root")
+    line: int | None = Field(description="1-based line, or None for facts about the whole file")
+    text: str
+
+
 class Finding(BaseModel):
     rule: str = Field(description="Rule ID, e.g. PD001; PD000 means no rule explained the failure")
     title: str
@@ -56,6 +62,14 @@ class Finding(BaseModel):
     cause: str
     fix: str
     evidence: list[Evidence]
+    subject: str | None = Field(
+        default=None, description="The file, module or command the finding is about"
+    )
+    repo_commit: str | None = Field(
+        default=None, description="Commit the repository was checked at, if it was"
+    )
+    repo_evidence: list[RepoEvidence] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
 
 
 Rule = Callable[[Step, Sequence[LogLine], ParsedLog], Finding | None]
@@ -70,6 +84,7 @@ def _finding(
     cause: str,
     fix: str,
     evidence: Sequence[LogLine],
+    subject: str | None = None,
 ) -> Finding:
     return Finding(
         rule=rule,
@@ -81,6 +96,7 @@ def _finding(
         cause=cause,
         fix=fix,
         evidence=[Evidence.of(line) for line in _unique(evidence)],
+        subject=subject,
     )
 
 
@@ -185,6 +201,7 @@ def missing_module(step: Step, window: Sequence[LogLine], log: ParsedLog) -> Fin
             step,
             rule="PD001",
             title=f"Module '{module}' installed but not importable",
+            subject=module,
             confidence="medium",
             cause=f"pip installed {module} {version}, yet Python could not import it, so the "
             "tests probably ran under a different interpreter or environment.",
@@ -213,6 +230,7 @@ def missing_module(step: Step, window: Sequence[LogLine], log: ParsedLog) -> Fin
         step,
         rule="PD001",
         title=f"Missing Python module '{module}'",
+        subject=module,
         confidence="high",
         cause=cause,
         fix=f"Declare {module} directly in your requirements, or pin the package that used "
@@ -239,10 +257,11 @@ def permission_denied(step: Step, window: Sequence[LogLine], log: ParsedLog) -> 
             step,
             rule="PD002",
             title=f"'{path}' is not executable",
+            subject=path,
             confidence=confidence,
-            cause=f"The step ran {path} directly, but the file has no executable bit in git. "
-            "This usually happens to scripts committed from Windows, which has no "
-            "executable bit to preserve.",
+            cause=f"The step ran {path} directly, but it is not executable, most likely because "
+            "it has no executable bit in git. This usually happens to scripts committed from "
+            "Windows, which has no executable bit to preserve.",
             fix=f"git update-index --chmod=+x {path}, then commit (or run it with bash).",
             evidence=[line, *_exit_line(step)],
         )
@@ -272,6 +291,7 @@ def command_not_found(step: Step, window: Sequence[LogLine], log: ParsedLog) -> 
             step,
             rule="PD003",
             title=f"Command '{cmd}' not found",
+            subject=cmd,
             confidence="high" if step.exit_code == 127 else "medium",
             cause=f"The shell could not find '{cmd}' on the runner's PATH.",
             fix=f"Install {cmd} in an earlier step (or use an action that provides it), or "

@@ -42,6 +42,18 @@ before they are shown.
 The linter reads the YAML node tree, not converted values. Plain YAML loading turns
 the `on:` key into `True` and `3.10` into `3.1`, which would hide WF001 and WF006.
 
+- **Repository check**: confirms or contradicts a diagnosis using the repository at
+  the commit the failing run checked out (read from the log), not as it is today, since
+  the failure may have been fixed since.
+  - Exit 126: git's file mode for the script. `100644` confirms it; `100755` means the
+    cause is elsewhere, and confidence drops to low.
+  - Missing module: which `.py` files import it, whether any requirements file or
+    `pyproject.toml` declares it, and which requirements have no upper bound.
+
+  It only reads committed git objects and never runs code from the repository. Paths
+  from the log are passed to git literally, and paths that leave the repository are not
+  looked up.
+
 The command-line interface is next.
 
 ## Development
