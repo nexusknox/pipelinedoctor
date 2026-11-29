@@ -16,6 +16,9 @@ dependencies = [
     "PyYAML>=6.0,<7",
 ]
 
+[project.scripts]
+pipelinedoctor = "pipelinedoctor.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8",

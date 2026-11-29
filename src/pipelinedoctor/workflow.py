@@ -271,24 +271,43 @@ def _check_uses(uses: str, step: Node, add: _Add) -> None:
         )
 
 
-def lint_paths(paths: list[Path], max_bytes: int = MAX_WORKFLOW_BYTES) -> list[LintFinding]:
-    """Lint workflow files, or every .yml/.yaml file in the given directories."""
+def workflow_files(paths: list[Path]) -> list[Path]:
+    """The given files, plus every .yml/.yaml file directly inside the given directories."""
     files: list[Path] = []
     for path in paths:
         files += sorted([*path.glob("*.yml"), *path.glob("*.yaml")]) if path.is_dir() else [path]
+    return files
+
+
+def _unreadable(file: Path, message: str, fix: str) -> LintFinding:
+    return LintFinding(
+        rule="WF000", severity="error", file=str(file), line=1, message=message, fix=fix
+    )
+
+
+def lint_paths(paths: list[Path], max_bytes: int = MAX_WORKFLOW_BYTES) -> list[LintFinding]:
+    """Lint workflow files, or every .yml/.yaml file in the given directories."""
     findings: list[LintFinding] = []
-    for file in files:
+    for file in workflow_files(paths):
         if file.stat().st_size > max_bytes:
             findings.append(
-                LintFinding(
-                    rule="WF000",
-                    severity="error",
-                    file=str(file),
-                    line=1,
-                    message="File is too large to be a workflow.",
-                    fix="Check that this is the right file.",
+                _unreadable(
+                    file,
+                    "File is too large to be a workflow.",
+                    "Check that this is the right file.",
                 )
             )
             continue
-        findings += lint_text(file.read_text(encoding="utf-8-sig"), str(file))
+        try:
+            text = file.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError:
+            findings.append(
+                _unreadable(
+                    file,
+                    "File is not UTF-8 text, so GitHub cannot read it.",
+                    "Save the file as UTF-8.",
+                )
+            )
+            continue
+        findings += lint_text(text, str(file))
     return findings

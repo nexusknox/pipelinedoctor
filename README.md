@@ -55,7 +55,52 @@ the `on:` key into `True` and `3.10` into `3.1`, which would hide WF001 and WF00
   from the log are passed to git literally, and paths that leave the repository are not
   looked up.
 
-The command-line interface is next.
+Still to come: documentation of design decisions, the full rule catalogue and known
+limitations.
+
+## Usage
+
+PipelineDoctor is not on PyPI. Install it from GitHub (Python 3.11 or newer):
+
+```bash
+pip install git+https://github.com/nexusknox/pipelinedoctor
+```
+
+**Diagnose a failed run.** Save the failing steps' log with the GitHub CLI, then:
+
+```bash
+gh run view <run-id> --log-failed > run.log
+pipelinedoctor diagnose run.log
+pipelinedoctor diagnose run.log --repo .   # also check against the repository
+```
+
+With `--repo`, the repository is checked at the commit the run used, which the log
+shows. If the clone does not have that commit, the report says how to fetch it.
+`--commit SHA` checks a different commit.
+
+**Lint workflow files:**
+
+```bash
+pipelinedoctor lint .github/workflows
+pipelinedoctor lint .github/workflows --fail-on warning
+```
+
+**Output.**
+- `--format text` (the default) is for the terminal.
+- `--format markdown` is for a pull request comment or a job summary (`>> "$GITHUB_STEP_SUMMARY"`).
+- `--format json` is for other programs. It is an object with `version`, `kind` and `findings`.
+
+**Exit codes.**
+
+| Code | Meaning |
+|:--|:--|
+| 0 | Nothing wrong: no failing steps, or no lint findings at the `--fail-on` level (default `error`) |
+| 1 | Failing steps were diagnosed, or lint findings at that level |
+| 2 | The input could not be used: a missing file, a log over 50 MB, a path that is not a repository, or a folder with no workflow files |
+
+Log text can come from anyone whose pull request a workflow built. Text output drops
+terminal control characters. Markdown output escapes link, HTML and formatting
+characters, and puts evidence in code blocks.
 
 ## Development
 
