@@ -1,0 +1,2 @@
+# Real logs are test inputs: keep them byte for byte (CRLF, mojibake and all).
+tests/fixtures/** -text

@@ -1,0 +1,371 @@
+test	UNKNOWN STEP	´╗┐2026-11-29T15:26:31.6072337Z Current runner version: '2.338.2'
+test	UNKNOWN STEP	2026-11-29T15:26:31.6090398Z ##[group]Runner Image Provisioner
+test	UNKNOWN STEP	2026-11-29T15:26:31.6091038Z Hosted Compute Agent
+test	UNKNOWN STEP	2026-11-29T15:26:31.6091564Z Version: 20261111.635
+test	UNKNOWN STEP	2026-11-29T15:26:31.6092099Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	UNKNOWN STEP	2026-11-29T15:26:31.6092611Z Build Date: 2026-11-11T01:49:01Z
+test	UNKNOWN STEP	2026-11-29T15:26:31.6093128Z Worker ID: {364587ea-af09-4761-a88e-ba211d7d573a}
+test	UNKNOWN STEP	2026-11-29T15:26:31.6093650Z Region: us-east-1
+test	UNKNOWN STEP	2026-11-29T15:26:31.6094104Z Cloud: AWS
+test	UNKNOWN STEP	2026-11-29T15:26:31.6094481Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:31.6095719Z ##[group]Operating System
+test	UNKNOWN STEP	2026-11-29T15:26:31.6096167Z Ubuntu
+test	UNKNOWN STEP	2026-11-29T15:26:31.6096530Z 26.04.1
+test	UNKNOWN STEP	2026-11-29T15:26:31.6096938Z LTS
+test	UNKNOWN STEP	2026-11-29T15:26:31.6097327Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:31.6097732Z ##[group]Runner Image
+test	UNKNOWN STEP	2026-11-29T15:26:31.6098158Z Image: ubuntu-26.04
+test	UNKNOWN STEP	2026-11-29T15:26:31.6098775Z Version: 20261122.9.1
+test	UNKNOWN STEP	2026-11-29T15:26:31.6099738Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+test	UNKNOWN STEP	2026-11-29T15:26:31.6100828Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+test	UNKNOWN STEP	2026-11-29T15:26:31.6101514Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:31.6102454Z ##[group]GITHUB_TOKEN Permissions
+test	UNKNOWN STEP	2026-11-29T15:26:31.6104190Z Contents: read
+test	UNKNOWN STEP	2026-11-29T15:26:31.6104605Z Metadata: read
+test	UNKNOWN STEP	2026-11-29T15:26:31.6105223Z Packages: read
+test	UNKNOWN STEP	2026-11-29T15:26:31.6105653Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:31.6107244Z Secret source: Actions
+test	UNKNOWN STEP	2026-11-29T15:26:31.6107921Z Cache mode: write
+test	UNKNOWN STEP	2026-11-29T15:26:31.6108517Z Prepare workflow directory
+test	UNKNOWN STEP	2026-11-29T15:26:31.6333666Z Prepare all required actions
+test	UNKNOWN STEP	2026-11-29T15:26:31.6370037Z Getting action download info
+test	UNKNOWN STEP	2026-11-29T15:26:31.7890815Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	UNKNOWN STEP	2026-11-29T15:26:33.1418439Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test	UNKNOWN STEP	2026-11-29T15:26:33.3562901Z Complete job name: test
+test	UNKNOWN STEP	2026-11-29T15:26:33.4207485Z ##[group]Run actions/checkout@v4
+test	UNKNOWN STEP	2026-11-29T15:26:33.4208265Z with:
+test	UNKNOWN STEP	2026-11-29T15:26:33.4208767Z   repository: nexusknox/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:33.4212311Z   token: ***
+test	UNKNOWN STEP	2026-11-29T15:26:33.4212745Z   ssh-strict: true
+test	UNKNOWN STEP	2026-11-29T15:26:33.4213180Z   ssh-user: git
+test	UNKNOWN STEP	2026-11-29T15:26:33.4213645Z   persist-credentials: true
+test	UNKNOWN STEP	2026-11-29T15:26:33.4214160Z   clean: true
+test	UNKNOWN STEP	2026-11-29T15:26:33.4214601Z   sparse-checkout-cone-mode: true
+test	UNKNOWN STEP	2026-11-29T15:26:33.4215360Z   fetch-depth: 1
+test	UNKNOWN STEP	2026-11-29T15:26:33.4215795Z   fetch-tags: false
+test	UNKNOWN STEP	2026-11-29T15:26:33.4216249Z   show-progress: true
+test	UNKNOWN STEP	2026-11-29T15:26:33.4216703Z   lfs: false
+test	UNKNOWN STEP	2026-11-29T15:26:33.4217128Z   submodules: false
+test	UNKNOWN STEP	2026-11-29T15:26:33.4217604Z   set-safe-directory: true
+test	UNKNOWN STEP	2026-11-29T15:26:33.4218075Z   allow-unsafe-pr-checkout: false
+test	UNKNOWN STEP	2026-11-29T15:26:33.4218728Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:36.9923162Z Syncing repository: nexusknox/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:36.9925860Z ##[group]Getting Git version info
+test	UNKNOWN STEP	2026-11-29T15:26:36.9927763Z Working directory is '/home/runner/work/llm-response-evaluator/llm-response-evaluator'
+test	UNKNOWN STEP	2026-11-29T15:26:36.9930085Z [command]/usr/bin/git version
+test	UNKNOWN STEP	2026-11-29T15:26:36.9931179Z git version 2.56.1
+test	UNKNOWN STEP	2026-11-29T15:26:36.9934409Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:36.9940697Z Temporarily overriding HOME='/home/runner/work/_temp/614deb52-2574-4fd1-a68e-ea4ceac49c31' before making global git config changes
+test	UNKNOWN STEP	2026-11-29T15:26:36.9943476Z Adding repository directory to the temporary git global config as a safe directory
+test	UNKNOWN STEP	2026-11-29T15:26:36.9945922Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/llm-response-evaluator/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:37.0016152Z Deleting the contents of '/home/runner/work/llm-response-evaluator/llm-response-evaluator'
+test	UNKNOWN STEP	2026-11-29T15:26:37.0020462Z ##[group]Initializing the repository
+test	UNKNOWN STEP	2026-11-29T15:26:37.0025127Z [command]/usr/bin/git init /home/runner/work/llm-response-evaluator/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:37.0999636Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	UNKNOWN STEP	2026-11-29T15:26:37.1002077Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	UNKNOWN STEP	2026-11-29T15:26:37.1004330Z hint: to use in all of your new repositories, which will suppress this warning,
+test	UNKNOWN STEP	2026-11-29T15:26:37.1006362Z hint: call:
+test	UNKNOWN STEP	2026-11-29T15:26:37.1007314Z hint:
+test	UNKNOWN STEP	2026-11-29T15:26:37.1008483Z hint: 	git config --global init.defaultBranch <name>
+test	UNKNOWN STEP	2026-11-29T15:26:37.1009871Z hint:
+test	UNKNOWN STEP	2026-11-29T15:26:37.1011234Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	UNKNOWN STEP	2026-11-29T15:26:37.1013647Z hint: 'development'. The just-created branch can be renamed via this command:
+test	UNKNOWN STEP	2026-11-29T15:26:37.1015670Z hint:
+test	UNKNOWN STEP	2026-11-29T15:26:37.1016615Z hint: 	git branch -m <name>
+test	UNKNOWN STEP	2026-11-29T15:26:37.1017826Z hint:
+test	UNKNOWN STEP	2026-11-29T15:26:37.1019422Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	UNKNOWN STEP	2026-11-29T15:26:37.1022063Z Initialized empty Git repository in /home/runner/work/llm-response-evaluator/llm-response-evaluator/.git/
+test	UNKNOWN STEP	2026-11-29T15:26:37.1026868Z [command]/usr/bin/git remote add origin https://github.com/nexusknox/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:37.1079538Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.1081238Z ##[group]Disabling automatic garbage collection
+test	UNKNOWN STEP	2026-11-29T15:26:37.1082634Z [command]/usr/bin/git config --local gc.auto 0
+test	UNKNOWN STEP	2026-11-29T15:26:37.1107877Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.1109327Z ##[group]Setting up auth
+test	UNKNOWN STEP	2026-11-29T15:26:37.1111113Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	UNKNOWN STEP	2026-11-29T15:26:37.1133326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	UNKNOWN STEP	2026-11-29T15:26:37.3266092Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	UNKNOWN STEP	2026-11-29T15:26:37.3291836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	UNKNOWN STEP	2026-11-29T15:26:37.3473680Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	UNKNOWN STEP	2026-11-29T15:26:37.3498127Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	UNKNOWN STEP	2026-11-29T15:26:37.3675173Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	UNKNOWN STEP	2026-11-29T15:26:37.3701007Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.3701774Z ##[group]Fetching the repository
+test	UNKNOWN STEP	2026-11-29T15:26:37.3707609Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +74dc8debb154181bcf52a2626e94fc68475fc96e:refs/remotes/origin/main
+test	UNKNOWN STEP	2026-11-29T15:26:37.6316081Z From https://github.com/nexusknox/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:37.6317056Z  * [new ref]         74dc8debb154181bcf52a2626e94fc68475fc96e -> origin/main
+test	UNKNOWN STEP	2026-11-29T15:26:37.6320391Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.6321177Z ##[group]Determining the checkout info
+test	UNKNOWN STEP	2026-11-29T15:26:37.6322934Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.6328192Z [command]/usr/bin/git sparse-checkout disable
+test	UNKNOWN STEP	2026-11-29T15:26:37.6377011Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	UNKNOWN STEP	2026-11-29T15:26:37.6397033Z ##[group]Checking out the ref
+test	UNKNOWN STEP	2026-11-29T15:26:37.6400747Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test	UNKNOWN STEP	2026-11-29T15:26:37.6469697Z Switched to a new branch 'main'
+test	UNKNOWN STEP	2026-11-29T15:26:37.6477177Z branch 'main' set up to track 'origin/main'.
+test	UNKNOWN STEP	2026-11-29T15:26:37.6482785Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.6520207Z [command]/usr/bin/git log -1 --format=%H
+test	UNKNOWN STEP	2026-11-29T15:26:37.6536186Z 74dc8debb154181bcf52a2626e94fc68475fc96e
+test	UNKNOWN STEP	2026-11-29T15:26:37.6744655Z ##[group]Run actions/setup-python@v5
+test	UNKNOWN STEP	2026-11-29T15:26:37.6745306Z with:
+test	UNKNOWN STEP	2026-11-29T15:26:37.6745598Z   python-version: 3.12
+test	UNKNOWN STEP	2026-11-29T15:26:37.6745950Z   check-latest: false
+test	UNKNOWN STEP	2026-11-29T15:26:37.6748546Z   token: ***
+test	UNKNOWN STEP	2026-11-29T15:26:37.6748847Z   update-environment: true
+test	UNKNOWN STEP	2026-11-29T15:26:37.6749159Z   allow-prereleases: false
+test	UNKNOWN STEP	2026-11-29T15:26:37.6749447Z   freethreaded: false
+test	UNKNOWN STEP	2026-11-29T15:26:37.6749717Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:37.7735933Z ##[group]Installed versions
+test	UNKNOWN STEP	2026-11-29T15:26:38.0282908Z (node:2349) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	UNKNOWN STEP	2026-11-29T15:26:38.0283888Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	UNKNOWN STEP	2026-11-29T15:26:38.0298526Z Successfully set up CPython (3.12.16)
+test	UNKNOWN STEP	2026-11-29T15:26:38.0299318Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:38.0413616Z ##[group]Run pip install -r requirements.txt
+test	UNKNOWN STEP	2026-11-29T15:26:38.0414187Z ^[[36;1mpip install -r requirements.txt^[[0m
+test	UNKNOWN STEP	2026-11-29T15:26:38.0414761Z ^[[36;1mpip install pytest^[[0m
+test	UNKNOWN STEP	2026-11-29T15:26:38.3713560Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-11-29T15:26:38.3714034Z env:
+test	UNKNOWN STEP	2026-11-29T15:26:38.3714329Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:38.3715167Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-11-29T15:26:38.3715567Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:38.3715907Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:38.3716281Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:38.3716629Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-11-29T15:26:38.3716956Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:42.2321841Z Collecting streamlit>=1.50 (from -r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.2521533Z   Downloading streamlit-1.67.0-py3-none-any.whl.metadata (10 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.2710696Z Collecting google-genai>=2.0 (from -r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:42.2739188Z   Downloading google_genai-3.6.1-py3-none-any.whl.metadata (61 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.2904550Z Collecting python-dotenv>=1.0 (from -r requirements.txt (line 3))
+test	UNKNOWN STEP	2026-11-29T15:26:42.2933425Z   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.3058542Z Collecting altair!=5.4.0,!=5.4.1,<7,>=5.0.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.3091181Z   Downloading altair-6.3.0-py3-none-any.whl.metadata (11 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.3241128Z Collecting click<9,>=7.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.3280569Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.4564060Z Collecting numpy<3,>=1.25.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.4603088Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.4723553Z Collecting packaging>=20 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.4754419Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.5443992Z Collecting pandas<4,>=1.5.3 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.5476494Z   Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.6426634Z Collecting pillow<14,>=9.2.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.6456778Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.6568457Z Collecting pydeck<1,>=0.8.0b4 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.6600430Z   Downloading pydeck-0.9.3-py2.py3-none-any.whl.metadata (4.2 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.7389327Z Collecting protobuf<8,>=5.26.1 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.7421224Z   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+test	UNKNOWN STEP	2026-11-29T15:26:42.8055482Z Collecting pyarrow!=25.0.0,<27,>=12.0.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.8092118Z   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.8255363Z Collecting requests<3,>=2.27 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.8285446Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.8393535Z Collecting typing-extensions<5,>=4.10.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.8422044Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.8571140Z Collecting starlette<2,>=0.46.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.8606960Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.8754274Z Collecting uvicorn<1,>=0.30.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.8783917Z   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.8897316Z Collecting anyio<5,>=4.0.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.8985689Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.9077430Z Collecting python-multipart<1,>=0.0.10 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.9122344Z   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.9827147Z Collecting websockets<18,>=12.0.0 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.9857104Z   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:42.9942212Z Collecting itsdangerous<3,>=2.1.2 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:42.9982746Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.0245639Z Collecting watchdog<8,>=2.1.5 (from streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.0274616Z   Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl.metadata (69 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.0390294Z Collecting jinja2 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.0418111Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.0601529Z Collecting jsonschema>=3.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.0629016Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.0820364Z Collecting narwhals>=2.4.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.0848357Z   Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.0969160Z Collecting idna>=2.8 (from anyio<5,>=4.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.1030759Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.1139730Z Collecting python-dateutil>=2.9.0 (from pandas<4,>=1.5.3->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.1171321Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.1927114Z Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.1960144Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.2110808Z Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.2141286Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.2259162Z Collecting certifi>=2023.5.7 (from requests<3,>=2.27->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.2287344Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.2390773Z Collecting h11>=0.8 (from uvicorn<1,>=0.30.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:43.2428951Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.2659670Z Collecting google-auth<3.0.0,>=2.56.0 (from google-auth[requests]<3.0.0,>=2.56.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.2692637Z   Downloading google_auth-2.63.1-py3-none-any.whl.metadata (6.0 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.2803133Z Collecting httpx2<3.0.0,>=2.0.0 (from google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.2832518Z   Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.3619460Z Collecting pydantic<3.0.0,>=2.12.5 (from google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.3649322Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.3802564Z Collecting tenacity<9.2.0,>=8.2.3 (from google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.3831715Z   Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.3921158Z Collecting distro<2,>=1.7.0 (from google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.3954142Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.4029149Z Collecting sniffio (from google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.4057002Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.4185650Z Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.4217184Z   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.5241107Z Collecting cryptography>=38.0.3 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.5278396Z   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.5403298Z Collecting httpcore2==2.16.2 (from httpx2<3.0.0,>=2.0.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.5433234Z   Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.5563968Z Collecting truststore>=0.10 (from httpx2<3.0.0,>=2.0.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.5592827Z   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.5706087Z Collecting annotated-types>=0.6.0 (from pydantic<3.0.0,>=2.12.5->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.5734036Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:43.9888685Z Collecting pydantic-core==2.50.5 (from pydantic<3.0.0,>=2.12.5->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:43.9933770Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.0021540Z Collecting typing-inspection>=0.4.4 (from pydantic<3.0.0,>=2.12.5->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:44.0070906Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.0683516Z Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:44.0714221Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.0806844Z Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:44.0899107Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.1265971Z Collecting MarkupSafe>=2.0 (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:44.1294338Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.1400642Z Collecting attrs>=22.2.0 (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:44.1449533Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.1545399Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:44.1582608Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.1741336Z Collecting referencing>=0.28.4 (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:44.1769682Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.3710035Z Collecting rpds-py>=0.25.0 (from jsonschema>=3.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:44.3739955Z   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.3900465Z Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=2.0->-r requirements.txt (line 2))
+test	UNKNOWN STEP	2026-11-29T15:26:44.3942425Z   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.4057937Z Collecting tzdata (from python-dateutil>=2.9.0->pandas<4,>=1.5.3->streamlit>=1.50->-r requirements.txt (line 1))
+test	UNKNOWN STEP	2026-11-29T15:26:44.4085272Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.4232267Z Downloading streamlit-1.67.0-py3-none-any.whl (11.2 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.5457582Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 11.2/11.2 MB 129.1 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.5499417Z Downloading altair-6.3.0-py3-none-any.whl (797 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.5602926Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 797.2/797.2 kB 72.8 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.5638755Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.5791904Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.5844939Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.5930178Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.6570838Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 15.7/15.7 MB 262.9 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.6603328Z Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.6994671Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 12.0/12.0 MB 315.6 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.7108409Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.7363610Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 7.1/7.1 MB 287.3 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.7403157Z Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.7463964Z Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.9212402Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 55.0/55.0 MB 316.2 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.9259176Z Downloading pydeck-0.9.3-py2.py3-none-any.whl (11.4 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:44.9952399Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 11.4/11.4 MB 177.9 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:44.9982849Z Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0048257Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0091133Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0136562Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0208979Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0250405Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0455120Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0529938Z Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0577253Z Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (116 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0618666Z Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0661691Z Downloading google_genai-3.6.1-py3-none-any.whl (1.5 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0827844Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 1.5/1.5 MB 111.1 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:45.0858257Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0898527Z Downloading google_auth-2.63.1-py3-none-any.whl (271 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0949002Z Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.0990081Z Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1030577Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1111480Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1295496Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 2.3/2.3 MB 118.8 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:45.1344666Z Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1391908Z Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1450970Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1499988Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1548890Z Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1740577Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 4.8/4.8 MB 269.1 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:45.1776676Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1824015Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1865116Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1913140Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.1961877Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2007885Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2052654Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2093928Z Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2147822Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2199326Z Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2246862Z Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2296751Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2363799Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2404463Z Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2462910Z Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2529890Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2575417Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2639414Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.2687723Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:45.8142480Z Installing collected packages: websockets, watchdog, urllib3, tzdata, typing-extensions, truststore, tenacity, sniffio, rpds-py, python-multipart, python-dotenv, pycparser, pyasn1, pyarrow, protobuf, pillow, packaging, numpy, narwhals, MarkupSafe, itsdangerous, idna, h11, distro, click, charset_normalizer, certifi, attrs, annotated-types, uvicorn, typing-inspection, requests, referencing, python-dateutil, pydantic-core, pyasn1-modules, jinja2, httpcore2, cffi, anyio, starlette, pydeck, pydantic, pandas, jsonschema-specifications, httpx2, cryptography, jsonschema, google-auth, altair, streamlit, google-genai
+test	UNKNOWN STEP	2026-11-29T15:26:55.5987225Z 
+test	UNKNOWN STEP	2026-11-29T15:26:55.6016843Z Successfully installed MarkupSafe-3.0.4 altair-6.3.0 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 distro-1.9.0 google-auth-2.63.1 google-genai-3.6.1 h11-0.16.0 httpcore2-2.16.2 httpx2-2.16.2 idna-3.20 itsdangerous-2.2.0 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 narwhals-2.29.0 numpy-2.5.5 packaging-26.4 pandas-3.1.1 pillow-13.0.0 protobuf-7.36.2 pyarrow-26.0.1 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydeck-0.9.3 python-dateutil-4.0.0 python-dotenv-1.2.4 python-multipart-0.0.34 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 sniffio-1.3.1 starlette-1.10.0 streamlit-1.67.0 tenacity-9.1.4 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.55.0 watchdog-7.1.1 websockets-17.4
+test	UNKNOWN STEP	2026-11-29T15:26:56.5016141Z Collecting pytest
+test	UNKNOWN STEP	2026-11-29T15:26:56.5221335Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5321694Z Collecting iniconfig>=2 (from pytest)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5362937Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5388963Z Requirement already satisfied: packaging>=24 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pytest) (26.4)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5474226Z Collecting pluggy<2,>=1.6 (from pytest)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5509545Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5642785Z Collecting pygments>=2.15 (from pytest)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5667832Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5723685Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5832076Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5872119Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.5930270Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test	UNKNOWN STEP	2026-11-29T15:26:56.6033605Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 1.3/1.3 MB 161.9 MB/s  0:00:00
+test	UNKNOWN STEP	2026-11-29T15:26:56.6644642Z Installing collected packages: pygments, pluggy, iniconfig, pytest
+test	UNKNOWN STEP	2026-11-29T15:26:57.2977696Z 
+test	UNKNOWN STEP	2026-11-29T15:26:57.3003834Z Successfully installed iniconfig-2.3.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+test	UNKNOWN STEP	2026-11-29T15:26:57.3551819Z ##[group]Run python -m pytest
+test	UNKNOWN STEP	2026-11-29T15:26:57.3552125Z ^[[36;1mpython -m pytest^[[0m
+test	UNKNOWN STEP	2026-11-29T15:26:57.3584352Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-11-29T15:26:57.3584644Z env:
+test	UNKNOWN STEP	2026-11-29T15:26:57.3585082Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:57.3585510Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	UNKNOWN STEP	2026-11-29T15:26:57.3585902Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:57.3586343Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:57.3586680Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	UNKNOWN STEP	2026-11-29T15:26:57.3587018Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	UNKNOWN STEP	2026-11-29T15:26:57.3587344Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-29T15:26:58.4129746Z ============================= test session starts ==============================
+test	UNKNOWN STEP	2026-11-29T15:26:58.4130535Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+test	UNKNOWN STEP	2026-11-29T15:26:58.4131172Z rootdir: /home/runner/work/llm-response-evaluator/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:58.4131632Z plugins: anyio-4.16.0
+test	UNKNOWN STEP	2026-11-29T15:26:58.4131971Z collected 0 items / 1 error
+test	UNKNOWN STEP	2026-11-29T15:26:58.4132214Z 
+test	UNKNOWN STEP	2026-11-29T15:26:58.4132584Z ==================================== ERRORS ====================================
+test	UNKNOWN STEP	2026-11-29T15:26:58.4132982Z _____________________ ERROR collecting tests/test_judge.py _____________________
+test	UNKNOWN STEP	2026-11-29T15:26:58.4133507Z ImportError while importing test module '/home/runner/work/llm-response-evaluator/llm-response-evaluator/tests/test_judge.py'.
+test	UNKNOWN STEP	2026-11-29T15:26:58.4134073Z Hint: make sure your test modules/packages have valid Python names.
+test	UNKNOWN STEP	2026-11-29T15:26:58.4134377Z Traceback:
+test	UNKNOWN STEP	2026-11-29T15:26:58.4135292Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py:90: in import_module
+test	UNKNOWN STEP	2026-11-29T15:26:58.4135865Z     return _bootstrap._gcd_import(name[level:], package, level)
+test	UNKNOWN STEP	2026-11-29T15:26:58.4136282Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-11-29T15:26:58.4136689Z tests/test_judge.py:3: in <module>
+test	UNKNOWN STEP	2026-11-29T15:26:58.4137012Z     from gemini_client import AIError, parse_json
+test	UNKNOWN STEP	2026-11-29T15:26:58.4137327Z gemini_client.py:11: in <module>
+test	UNKNOWN STEP	2026-11-29T15:26:58.4137671Z     import httpx  # Installed with google-genai; used to catch network errors.
+test	UNKNOWN STEP	2026-11-29T15:26:58.4138000Z     ^^^^^^^^^^^^
+test	UNKNOWN STEP	2026-11-29T15:26:58.4138269Z E   ModuleNotFoundError: No module named 'httpx'
+test	UNKNOWN STEP	2026-11-29T15:26:58.4138602Z =========================== short test summary info ============================
+test	UNKNOWN STEP	2026-11-29T15:26:58.4138892Z ERROR tests/test_judge.py
+test	UNKNOWN STEP	2026-11-29T15:26:58.4139196Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+test	UNKNOWN STEP	2026-11-29T15:26:58.4139537Z =============================== 1 error in 0.07s ===============================
+test	UNKNOWN STEP	2026-11-29T15:26:58.4462574Z ##[error]Process completed with exit code 2.
+test	UNKNOWN STEP	2026-11-29T15:26:58.4572496Z Post job cleanup.
+test	UNKNOWN STEP	2026-11-29T15:26:58.5216056Z [command]/usr/bin/git version
+test	UNKNOWN STEP	2026-11-29T15:26:58.5249154Z git version 2.56.1
+test	UNKNOWN STEP	2026-11-29T15:26:58.5272764Z Temporarily overriding HOME='/home/runner/work/_temp/469bf2c2-b109-4e82-a1e2-3176db10364e' before making global git config changes
+test	UNKNOWN STEP	2026-11-29T15:26:58.5273925Z Adding repository directory to the temporary git global config as a safe directory
+test	UNKNOWN STEP	2026-11-29T15:26:58.5277932Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/llm-response-evaluator/llm-response-evaluator
+test	UNKNOWN STEP	2026-11-29T15:26:58.5309661Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	UNKNOWN STEP	2026-11-29T15:26:58.5333251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	UNKNOWN STEP	2026-11-29T15:26:58.5537347Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	UNKNOWN STEP	2026-11-29T15:26:58.5538416Z http.https://github.com/.extraheader
+test	UNKNOWN STEP	2026-11-29T15:26:58.5547009Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	UNKNOWN STEP	2026-11-29T15:26:58.5570430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	UNKNOWN STEP	2026-11-29T15:26:58.5763916Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	UNKNOWN STEP	2026-11-29T15:26:58.5791073Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	UNKNOWN STEP	2026-11-29T15:26:58.6076305Z Cleaning up orphan processes
+test	UNKNOWN STEP	2026-11-29T15:26:58.6356217Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
