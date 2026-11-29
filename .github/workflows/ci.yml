@@ -34,3 +34,5 @@ jobs:
         run: mypy
       - name: Tests
         run: pytest
+      - name: Lint our own workflows with PipelineDoctor
+        run: pipelinedoctor lint .github/workflows --fail-on warning
