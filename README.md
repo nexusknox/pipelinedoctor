@@ -4,10 +4,27 @@ Diagnoses why a CI run failed. It reads the run's log and the repository's workf
 files and reports the failing step, the evidence lines, the likely root cause and a fix,
 with a confidence level. When no rule matches, it says it cannot tell.
 
-**Status: under construction.** Implemented so far: the log parser, which reads
-`gh run view <id> --log-failed` exports (including ones saved by Windows PowerShell)
-and raw downloaded logs, splits them into steps and finds the failing step and its
-exit code. Diagnosis rules, the workflow linter and the CLI are next.
+**Status: under construction.** Implemented so far:
+
+- **Log parser**: reads `gh run view <id> --log-failed` exports (including ones saved by
+  Windows PowerShell) and raw downloaded logs, splits them into steps and finds the
+  failing step and its exit code.
+- **Diagnosis rules**: explain each failing step with the log lines that show why, or
+  report it as unexplained.
+
+| Rule | Recognises | Confidence |
+|:--|:--|:--|
+| PD001 | Missing Python module (and whether pip installed it) | high; medium if installed |
+| PD002 | Script not executable (exit 126), with the `git update-index --chmod=+x` fix | high |
+| PD003 | Command not found (exit 127) | high |
+| PD004 | Process killed (exit 137), probably out of memory | medium at most |
+| PD005 | Job time limit reached, or run cancelled | high |
+| PD006 | Failing tests, named from pytest's summary | high |
+| PD007 | pytest could not import the tests | high |
+| PD000 | No rule matched: the step's error lines are shown instead | none |
+
+Evidence lines are quoted with their line numbers, and token-like strings are redacted
+before they are shown. The workflow linter and the command-line interface are next.
 
 ## Development
 
