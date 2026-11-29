@@ -202,6 +202,24 @@ def test_bounded_requirements_are_not_suspects(tmp_path: Path) -> None:
     assert [e.text for e in result.repo_evidence] == ["import httpx", "d>=2"]
 
 
+def test_credentials_in_requirements_are_not_reported(tmp_path: Path) -> None:
+    private_dependency = "git+https://deploy:hunter2secret@git.example.com/org/sdk.git"
+    sha = make_repo(
+        tmp_path,
+        {
+            "requirements.txt": private_dependency + "\n",
+            "app.py": "import httpx  # api_key=a1b2c3d4e5f6\n",
+        },
+    )
+    result = check(tmp_path, finding("PD001", "httpx"), sha)
+    report = result.model_dump_json()
+    assert "hunter2secret" not in report
+    assert "a1b2c3d4e5f6" not in report
+    assert result.repo_evidence[-1].text == (
+        "git+https://deploy:[REDACTED]@git.example.com/org/sdk.git"
+    )
+
+
 def test_declared_module_that_was_not_installed(tmp_path: Path) -> None:
     sha = make_repo(
         tmp_path,

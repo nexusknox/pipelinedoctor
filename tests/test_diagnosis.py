@@ -172,6 +172,15 @@ def test_secrets_in_evidence_are_redacted() -> None:
         ("key AKIAABCDEFGHIJKLMNOP used", "key [REDACTED] used"),
         ("api_key: sk-proj-abcdefghijklmnopqrstu", "api_key: [REDACTED]"),
         ("token: ***", "token: ***"),  # already masked by GitHub: left alone
+        (
+            "git+https://deploy:hunter2secret@gitlab.example.com/org/pkg.git",
+            "git+https://deploy:[REDACTED]@gitlab.example.com/org/pkg.git",
+        ),
+        ("https://user:p4ss@pypi.internal/simple", "https://user:[REDACTED]@pypi.internal/simple"),
+        (
+            "see https://docs.python.org:443/3/ and user@host:path",
+            "see https://docs.python.org:443/3/ and user@host:path",
+        ),
         ("No module named 'httpx'", "No module named 'httpx'"),
     ],
 )

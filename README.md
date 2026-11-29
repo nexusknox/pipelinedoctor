@@ -23,8 +23,9 @@ with a confidence level. When no rule matches, it says it cannot tell.
 | PD007 | pytest could not import the tests | high |
 | PD000 | No rule matched: the step's error lines are shown instead | none |
 
-Evidence lines are quoted with their line numbers, and token-like strings are redacted
-before they are shown.
+Evidence lines are quoted with their line numbers. Token-like strings and passwords in
+URLs (`https://user:password@host`) are redacted before anything is shown, in log lines
+and in text read from the repository, such as `git+https://` requirements.
 
 - **Workflow linter**: checks `.github/workflows/*.yml` for settings that cause
   failures or risk, and reports each one with its line number and a fix.

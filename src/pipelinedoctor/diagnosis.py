@@ -11,7 +11,7 @@ import re
 from collections.abc import Callable, Sequence
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from pipelinedoctor.log import LogLine, ParsedLog, Step
 
@@ -25,6 +25,8 @@ _SECRET_PATTERNS = (
     re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"(?i)(?P<keep>bearer\s+)[A-Za-z0-9._~+/-]{16,}=*"),
+    # The password in scheme://user:password@host, as in git+https:// requirements.
+    re.compile(r"(?i)(?P<keep>\b[a-z][a-z0-9+.-]*://[^/\s:@]+:)[^@\s/]+(?=@)"),
     re.compile(
         r"(?i)(?P<keep>\b(?:password|passwd|secret|token|api[_-]?key)\s*[=:]\s*)[^\s'\"*]{6,}"
     ),
@@ -50,6 +52,12 @@ class RepoEvidence(BaseModel):
     path: str = Field(description="File in the repository, relative to its root")
     line: int | None = Field(description="1-based line, or None for facts about the whole file")
     text: str
+
+    @field_validator("text")
+    @classmethod
+    def _redacted(cls, text: str) -> str:
+        # Requirements files can hold credentials (git+https://user:token@...).
+        return redact(text)
 
 
 class Finding(BaseModel):

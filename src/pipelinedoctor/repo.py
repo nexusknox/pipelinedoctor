@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path, PurePosixPath
 
-from pipelinedoctor.diagnosis import Finding, RepoEvidence
+from pipelinedoctor.diagnosis import Finding, RepoEvidence, redact
 from pipelinedoctor.log import LogLine, ParsedLog
 
 GIT_TIMEOUT_SECONDS = 30
@@ -170,7 +170,7 @@ def repo_path(path: str) -> str | None:
 class Requirement:
     file: str
     line: int | None
-    text: str
+    text: str  # redacted: requirements can hold credentials (git+https://user:token@...)
     name: str  # normalised
     bounded: bool  # exact pin or an upper bound
 
@@ -187,7 +187,7 @@ def requirements(repo: GitRepo, commit: str) -> list[Requirement]:
                     Requirement(
                         file,
                         row_number,
-                        text,
+                        redact(text),
                         _normalise(match["name"]),
                         bool(_BOUNDED.search(match["spec"])),
                     )
@@ -209,7 +209,7 @@ def requirements(repo: GitRepo, commit: str) -> list[Requirement]:
                     Requirement(
                         "pyproject.toml",
                         number,
-                        spec,
+                        redact(spec),
                         _normalise(match["name"]),
                         bool(_BOUNDED.search(match["spec"])),
                     )
